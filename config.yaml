@@ -1,0 +1,53 @@
+# Discord Claude Code Control - Configuration
+# Copy this file and fill in your values. Set DISCORD_BOT_TOKEN in .env
+
+discord:
+  # List of Discord user IDs allowed to use the bot
+  # Empty list = deny all. Use "*" to allow everyone (not recommended)
+  allowedUsers:
+    - "YOUR_DISCORD_USER_ID"
+
+  # Optional: restrict to specific guild (server) IDs
+  # Empty list = allow DMs only
+  allowedGuilds: []
+
+  # Optional: restrict to specific channel IDs within allowed guilds
+  # Empty list = allow all channels in allowed guilds
+  allowedChannels: []
+
+  # In guild channels, require the bot to be @mentioned
+  requireMention: true
+
+  # Prefix for DMs (optional, leave empty to respond to all DMs)
+  dmPrefix: ""
+
+claude:
+  # Working directory for Claude Code sessions
+  # Defaults to the directory where the bot is run
+  cwd: "."
+
+  # Maximum turns per query
+  maxTurns: 10
+
+  # Session timeout in minutes (inactive sessions are cleared)
+  sessionTimeoutMinutes: 30
+
+  # System prompt injected into every session (SOUL.md equivalent)
+  systemPrompt: |
+    You are a helpful AI assistant accessible via Discord.
+    You can help with coding tasks, answer questions, and execute commands.
+    Be concise in your responses when appropriate for chat.
+
+  # Tools to allow (subset of Claude Code's available tools)
+  # Common options: Bash, Read, Write, Edit, Glob, Grep
+  allowedTools:
+    - "Read"
+    - "Glob"
+    - "Grep"
+    - "Bash"
+
+  # Tools to explicitly deny
+  deniedTools: []
+
+logging:
+  level: "info"  # debug | info | warn | error
